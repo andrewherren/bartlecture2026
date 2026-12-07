@@ -261,7 +261,7 @@ Places $>75\%$ prior mass on 1-leaf constants and 2-leaf stumps when we expect s
 <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Prominent Existing BART Packages</div>
 
 - **`BART`, `dbarts`, & `bartMachine` (in R):** Classic CGM (2010) implementations (`BART` adds survival & monotone models; `dbarts` offers basic "custom sampler" interface; `bartMachine` modernizes `BayesTree` in Java).
-- **`pymc-bart` & `bartz` (in Python):** Particle-Gibbs BART for probabilistic programming (`pymc-bart`) and GPU-accelerated fixed-depth continuous-feature BART (`bartz`).
+- **`pymc-bart` & `bartz` (in Python):** Particle-Gibbs BART for probabilistic programming (`pymc-bart`) and GPU-accelerated fixed-depth BART (`bartz`).
 - **`flexBART` & `softBART` (in R):** GLM-like formula interfaces for structured categorical predictors & univariate leaf regression (`flexBART`) or smooth logistic split rules (`softBART`).
 
 <div class="callout-amber text-[0.71rem] mt-1">
@@ -275,7 +275,7 @@ Places $>75\%$ prior mass on 1-leaf constants and 2-leaf stumps when we expect s
 
 - **1. First-Class in Both R & Python:** One C++ engine serving native, interoperable R and Python APIs (plus `scikit-learn` wrappers and cross-language JSON serialization).
 - **2. Low-Level "Custom Sampler" Interface:** Exposes C++ sampler objects directly in R and Python so users can embed BART steps inside **custom Gibbs/MCMC samplers** (e.g., additive linear models, robust $t$-errors, various econometric models) without learning C++.
-- **3. Modern Models Built In:** Warm-start **XBART / XBCF**, **BCF**, **additive group random effects**, **heteroskedastic variance forests**, and **multivariate leaf regression**.
+- **3. Modern Models Built In:** **BCF**, **Warm-start** XBART / XBCF, **additive group random effects**, **heteroskedastic** variance forests, and **multivariate leaf regression**.
 
 </div>
 </div>
