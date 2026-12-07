@@ -283,3 +283,254 @@ cat(sprintf(
   stats::median(r2_draws), pr_hi_lo, stats::median(r2_gam),
   rmse_rfx, sqrt(mean((rowMeans(tau_wt) - tau)^2))
 ))
+
+# 10. Repeated-Sample Monte Carlo Simulation Studies (Slides 21, 25, & 27)
+# Set RUN_MONTE_CARLO=false in the environment to skip the multi-minute 200-rep loop
+RUN_MONTE_CARLO <- identical(tolower(Sys.getenv("RUN_MONTE_CARLO", "true")), "true")
+
+simulate_precinct_mc <- function(n = 250L, p = 10L, seed = 20261201L) {
+  set.seed(seed)
+  S <- outer(seq_len(p), seq_len(p), function(k, l) 0.25^abs(k - l))
+  X_mc <- stats::pnorm(matrix(stats::rnorm(n * p), n, p) %*% chol(S))
+  colnames(X_mc) <- paste0("X", seq_len(p))
+  mu_mc <- 1.6 * sin(pi * X_mc[, 2L]) + 2.0 * (X_mc[, 3L] - 0.5)^2 +
+           1.2 * (X_mc[, 2L] - 0.5) * (X_mc[, 4L] - 0.5) + 0.6 * X_mc[, 4L] + 0.3 * X_mc[, 1L]
+  lin_mc <- 1.5 * (sin(pi * X_mc[, 2L]) - 0.64) + 2.4 * ((X_mc[, 3L] - 0.5)^2 - 0.083) +
+            1.2 * (X_mc[, 2L] - 0.5) * (X_mc[, 4L] - 0.5) + 0.6 * (X_mc[, 4L] - 0.5)
+  e_mc <- 0.15 + 0.70 * stats::plogis(lin_mc)
+  tau_mc <- 0.50 + 1.10 * stats::plogis(6 * (X_mc[, 1L] - 0.5)) - 0.80 * (X_mc[, 3L] - 0.5)
+  Z_mc <- stats::rbinom(n, 1L, e_mc)
+  y_mc <- mu_mc + tau_mc * Z_mc + stats::rnorm(n, 0, 0.45)
+  list(X = X_mc, Z = Z_mc, y = y_mc, mu = mu_mc, e = e_mc, tau = tau_mc, ate = mean(tau_mc))
+}
+
+if (RUN_MONTE_CARLO) {
+  R_reps <- as.integer(Sys.getenv("BART_BENCH_REPS", "200"))
+  warmstart_reps <- min(R_reps, as.integer(Sys.getenv("BART_WARMSTART_REPS", "50")))
+  n_workers <- min(8L, parallel::detectCores(logical = FALSE))
+
+  cat(sprintf(
+    "\nRunning %d-replication Monte Carlo studies across %d cores (set RUN_MONTE_CARLO=false to skip)...\n",
+    R_reps, n_workers
+  ))
+
+  run_one_rep <- function(r) {
+    Sys.setenv(OMP_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1")
+    rep_seed <- 20261200L + as.integer(r)
+    d <- simulate_precinct_mc(n = 250L, p = 10L, seed = rep_seed)
+    X_r <- d$X; Z_r <- d$Z; y_r <- d$y
+    mu_r <- d$mu; e_r <- d$e; tau_r <- d$tau; ate_r <- d$ate
+    n_r <- nrow(X_r)
+
+    # A. Slide 21: Honest Causal Forest (grf) vs. Bayesian Causal Forest (stochtree::bcf)
+    fit_p <- stochtree::bart(
+      X_train = X_r, y_train = Z_r, num_gfr = 10, num_burnin = 100, num_mcmc = 200,
+      general_params = list(
+        outcome_model = stochtree::OutcomeModel(outcome = "binary", link = "probit"),
+        sample_sigma2_global = FALSE, random_seed = rep_seed, num_threads = 1L
+      )
+    )
+    eh <- pmin(pmax(as.numeric(
+      predict(fit_p, X = X_r, type = "mean", terms = "y_hat", scale = "probability")
+    ), 0.02), 0.98)
+
+    grf_f <- grf::causal_forest(X_r, y_r, Z_r, num.trees = 2000, seed = rep_seed, num.threads = 1L)
+    grf_p <- predict(grf_f, estimate.variance = TRUE, num.threads = 1L)
+    grf_hat <- as.numeric(grf_p$predictions)
+    grf_se <- sqrt(pmax(as.numeric(grf_p$variance.estimates), 0))
+    z975 <- stats::qnorm(0.975)
+    grf_ate <- grf::average_treatment_effect(grf_f)
+    grf_ate_est <- unname(grf_ate[["estimate"]])
+    grf_ate_se <- unname(grf_ate[["std.err"]])
+
+    bcf_f <- stochtree::bcf(
+      X_train = X_r, Z_train = Z_r, y_train = y_r, propensity_train = eh,
+      num_gfr = 10, num_burnin = 200, num_mcmc = 1000,
+      general_params = list(random_seed = rep_seed, num_threads = 1L)
+    )
+    t_draws <- predict(bcf_f, X = X_r, Z = Z_r, propensity = eh, type = "posterior", terms = "tau")
+    bcf_hat <- rowMeans(t_draws)
+    bcf_ci_r <- apply(t_draws, 1L, stats::quantile, probs = c(0.025, 0.975), names = FALSE)
+    bcf_ate_d <- colMeans(t_draws)
+    bcf_ate_ci <- stats::quantile(bcf_ate_d, probs = c(0.025, 0.975), names = FALSE)
+
+    # B. Slide 25: Warm-Start vs. Cold-Start vs. Pure XBCF (replications 1..warmstart_reps)
+    warm_out <- NULL
+    if (r <= warmstart_reps) {
+      eval_bcf_mode <- function(n_gfr, n_burn, n_mcmc) {
+        t0 <- proc.time()[["elapsed"]]
+        fm <- stochtree::bcf(
+          X_train = X_r, Z_train = Z_r, y_train = y_r, propensity_train = eh,
+          num_gfr = n_gfr, num_burnin = n_burn, num_mcmc = n_mcmc,
+          general_params = list(random_seed = rep_seed, num_threads = 1L)
+        )
+        elapsed <- proc.time()[["elapsed"]] - t0
+        dm <- predict(fm, X = X_r, Z = Z_r, propensity = eh, type = "posterior", terms = "tau")
+        hm <- rowMeans(dm)
+        cm <- apply(dm, 1L, stats::quantile, probs = c(0.025, 0.975), names = FALSE)
+        ad <- colMeans(dm)
+        aci <- stats::quantile(ad, probs = c(0.025, 0.975), names = FALSE)
+        list(
+          runtime_sec = elapsed,
+          ate_est = mean(ad),
+          ate_cov = as.numeric(ate_r >= aci[1L] & ate_r <= aci[2L]),
+          cate_rmse = sqrt(mean((hm - tau_r)^2)),
+          cate_cov95 = mean(tau_r >= cm[1L, ] & tau_r <= cm[2L, ])
+        )
+      }
+      warm_out <- list(
+        bcf_cold = eval_bcf_mode(0, 1000, 1000),
+        bcf_xbart_only = eval_bcf_mode(10, 0, 0),
+        bcf_warmstart = eval_bcf_mode(10, 100, 500)
+      )
+    }
+
+    # C. Slide 27: 5-Fold Cross-Fitted AIPW across LASSO, Honest RF, and BART
+    set.seed(rep_seed)
+    f_id <- sample(rep(1:5, length.out = n_r))
+    e_las <- m0_las <- m1_las <- numeric(n_r)
+    e_rf  <- m0_rf  <- m1_rf  <- numeric(n_r)
+    e_bt  <- m0_bt  <- m1_bt  <- numeric(n_r)
+
+    for (k in 1:5) {
+      tr <- f_id != k; te <- f_id == k
+      tr0 <- tr & (Z_r == 0L); tr1 <- tr & (Z_r == 1L)
+
+      set.seed(rep_seed + k)
+      cv_z <- glmnet::cv.glmnet(X_r[tr, , drop = FALSE], Z_r[tr], family = "binomial")
+      e_las[te] <- as.numeric(stats::predict(cv_z, newx = X_r[te, , drop = FALSE], s = "lambda.min", type = "response"))
+      cv_y0 <- glmnet::cv.glmnet(X_r[tr0, , drop = FALSE], y_r[tr0], family = "gaussian")
+      m0_las[te] <- as.numeric(stats::predict(cv_y0, newx = X_r[te, , drop = FALSE], s = "lambda.min"))
+      cv_y1 <- glmnet::cv.glmnet(X_r[tr1, , drop = FALSE], y_r[tr1], family = "gaussian")
+      m1_las[te] <- as.numeric(stats::predict(cv_y1, newx = X_r[te, , drop = FALSE], s = "lambda.min"))
+
+      rf_z <- grf::regression_forest(X_r[tr, , drop = FALSE], Z_r[tr], num.trees = 2000, seed = rep_seed, num.threads = 1L)
+      e_rf[te] <- as.numeric(predict(rf_z, newdata = X_r[te, , drop = FALSE], num.threads = 1L)$predictions)
+      rf_y0 <- grf::regression_forest(X_r[tr0, , drop = FALSE], y_r[tr0], num.trees = 2000, seed = rep_seed, num.threads = 1L)
+      m0_rf[te] <- as.numeric(predict(rf_y0, newdata = X_r[te, , drop = FALSE], num.threads = 1L)$predictions)
+      rf_y1 <- grf::regression_forest(X_r[tr1, , drop = FALSE], y_r[tr1], num.trees = 2000, seed = rep_seed, num.threads = 1L)
+      m1_rf[te] <- as.numeric(predict(rf_y1, newdata = X_r[te, , drop = FALSE], num.threads = 1L)$predictions)
+
+      bt_z <- stochtree::bart(
+        X_train = X_r[tr, , drop = FALSE], y_train = Z_r[tr],
+        num_gfr = 10, num_burnin = 100, num_mcmc = 200,
+        mean_forest_params = list(num_trees = 50),
+        general_params = list(
+          outcome_model = stochtree::OutcomeModel(outcome = "binary", link = "probit"),
+          sample_sigma2_global = FALSE, random_seed = rep_seed, num_threads = 1L
+        )
+      )
+      e_all_bt <- as.numeric(predict(bt_z, X = X_r, type = "mean", terms = "y_hat", scale = "probability"))
+      e_bt[te] <- e_all_bt[te]
+
+      bt_y <- stochtree::bart(
+        X_train = cbind(X_r[tr, , drop = FALSE], e = e_all_bt[tr], Z = Z_r[tr]),
+        y_train = y_r[tr],
+        num_gfr = 10, num_burnin = 100, num_mcmc = 200,
+        mean_forest_params = list(num_trees = 100),
+        general_params = list(random_seed = rep_seed, num_threads = 1L)
+      )
+      m0_bt[te] <- as.numeric(predict(
+        bt_y, X = cbind(X_r[te, , drop = FALSE], e = e_all_bt[te], Z = 0), type = "mean", terms = "y_hat"
+      ))
+      m1_bt[te] <- as.numeric(predict(
+        bt_y, X = cbind(X_r[te, , drop = FALSE], e = e_all_bt[te], Z = 1), type = "mean", terms = "y_hat"
+      ))
+    }
+
+    score_aipw <- function(eh_v, m0, m1) {
+      eh_c <- pmin(pmax(eh_v, 0.02), 0.98)
+      psi_v <- m1 - m0 + Z_r * (y_r - m1) / eh_c - (1 - Z_r) * (y_r - m0) / (1 - eh_c)
+      est <- mean(psi_v)
+      se <- stats::sd(psi_v) / sqrt(n_r)
+      tcrit <- stats::qt(0.975, df = n_r - 1L)
+      mu_obs_true <- mu_r + Z_r * tau_r
+      mu_obs_hat <- ifelse(Z_r == 1L, m1, m0)
+      list(
+        est = est,
+        covered = as.numeric(ate_r >= (est - tcrit * se) & ate_r <= (est + tcrit * se)),
+        outcome_rmse = sqrt(mean((mu_obs_hat - mu_obs_true)^2)),
+        propensity_rmse = sqrt(mean((eh_c - e_r)^2))
+      )
+    }
+
+    list(
+      ate = ate_r,
+      s21 = list(
+        grf = list(
+          ate_est = grf_ate_est,
+          ate_cov = as.numeric(ate_r >= (grf_ate_est - z975 * grf_ate_se) & ate_r <= (grf_ate_est + z975 * grf_ate_se)),
+          cate_rmse = sqrt(mean((grf_hat - tau_r)^2)),
+          cate_cov95 = mean(tau_r >= (grf_hat - z975 * grf_se) & tau_r <= (grf_hat + z975 * grf_se))
+        ),
+        bcf = list(
+          ate_est = mean(bcf_ate_d),
+          ate_cov = as.numeric(ate_r >= bcf_ate_ci[1L] & ate_r <= bcf_ate_ci[2L]),
+          cate_rmse = sqrt(mean((bcf_hat - tau_r)^2)),
+          cate_cov95 = mean(tau_r >= bcf_ci_r[1L, ] & tau_r <= bcf_ci_r[2L, ])
+        )
+      ),
+      s25 = warm_out,
+      s27 = list(
+        lasso = score_aipw(e_las, m0_las, m1_las),
+        rf    = score_aipw(e_rf, m0_rf, m1_rf),
+        bart  = score_aipw(e_bt, m0_bt, m1_bt)
+      )
+    )
+  }
+
+  if (.Platform$OS.type == "unix") {
+    mc_res <- parallel::mclapply(seq_len(R_reps), run_one_rep, mc.cores = n_workers, mc.preschedule = TRUE)
+  } else {
+    cl <- parallel::makePSOCKcluster(n_workers)
+    on.exit(parallel::stopCluster(cl), add = TRUE)
+    parallel::clusterExport(cl, c("simulate_precinct_mc", "warmstart_reps", "run_one_rep"), envir = environment())
+    mc_res <- parallel::parLapplyLB(cl, seq_len(R_reps), run_one_rep)
+  }
+
+  ates <- vapply(mc_res, function(x) x$ate, numeric(1L))
+  fmt_s21 <- function(lbl, key) {
+    ests <- vapply(mc_res, function(x) x$s21[[key]]$ate_est, numeric(1L))
+    sprintf(
+      "  %-22s  ATE RMSE: %.3f | ATE Cov: %5.1f%% | CATE RMSE: %.3f | CATE Cov: %5.1f%%\n",
+      lbl, sqrt(mean((ests - ates)^2)),
+      100 * mean(vapply(mc_res, function(x) x$s21[[key]]$ate_cov, numeric(1L))),
+      mean(vapply(mc_res, function(x) x$s21[[key]]$cate_rmse, numeric(1L))),
+      100 * mean(vapply(mc_res, function(x) x$s21[[key]]$cate_cov95, numeric(1L)))
+    )
+  }
+  sub_w <- mc_res[seq_len(warmstart_reps)]
+  fmt_s25 <- function(lbl, key) {
+    sprintf(
+      "  %-22s  Runtime: %5.2fs | ATE Cov: %5.1f%% | CATE RMSE: %.3f | CATE Cov: %5.1f%%\n",
+      lbl, mean(vapply(sub_w, function(x) x$s25[[key]]$runtime_sec, numeric(1L))),
+      100 * mean(vapply(sub_w, function(x) x$s25[[key]]$ate_cov, numeric(1L))),
+      mean(vapply(sub_w, function(x) x$s25[[key]]$cate_rmse, numeric(1L))),
+      100 * mean(vapply(sub_w, function(x) x$s25[[key]]$cate_cov95, numeric(1L)))
+    )
+  }
+  fmt_s27 <- function(lbl, key) {
+    ests <- vapply(mc_res, function(x) x$s27[[key]]$est, numeric(1L))
+    sprintf(
+      "  %-22s  mu_Z RMSE: %.3f | e RMSE: %.3f | ATE RMSE: %.3f | ATE Cov: %5.1f%%\n",
+      lbl, mean(vapply(mc_res, function(x) x$s27[[key]]$outcome_rmse, numeric(1L))),
+      mean(vapply(mc_res, function(x) x$s27[[key]]$propensity_rmse, numeric(1L))),
+      sqrt(mean((ests - ates)^2)),
+      100 * mean(vapply(mc_res, function(x) x$s27[[key]]$covered, numeric(1L)))
+    )
+  }
+
+  cat(paste0(
+    "\n=== Slide 21: Finite-Sample ATE & CATE Calibration (", R_reps, " reps, N = 250) ===\n",
+    fmt_s21("grf::causal_forest", "grf"),
+    fmt_s21("stochtree::bcf", "bcf"),
+    "\n=== Slide 25: Warm-Start vs. Cold-Start BCF (", warmstart_reps, " reps, N = 250) ===\n",
+    fmt_s25("Cold-Start (0/1000)", "bcf_cold"),
+    fmt_s25("Pure XBCF (10/0)", "bcf_xbart_only"),
+    fmt_s25("Warm-Start (10/500)", "bcf_warmstart"),
+    "\n=== Slide 27: 5-Fold Cross-Fitted AIPW (", R_reps, " reps, N = 250) ===\n",
+    fmt_s27("Lasso (cv.glmnet)", "lasso"),
+    fmt_s27("Honest RF (grf)", "rf"),
+    fmt_s27("BART (stochtree)", "bart")
+  ))
+}

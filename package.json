@@ -5,7 +5,7 @@
     "dev": "slidev --port 3031 --open",
     "build": "slidev build --base /bartlecture2026/",
     "preview": "vite preview --outDir dist --base /bartlecture2026/ --port 4173 --open /bartlecture2026/",
-    "export": "slidev export slides.md --output bartlecture2026.pdf"
+    "export": "slidev export slides.md --with-clicks --output bartlecture2026.pdf"
   },
   "dependencies": {
     "@slidev/cli": "^51.8.2",

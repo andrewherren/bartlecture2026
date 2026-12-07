@@ -11,7 +11,7 @@ Slidev lecture deck, PDF slides, and companion R script for guest lecture in *Ma
 
 ## Running the Companion R Script
 
-[`scripts/companion_demo.R`](./scripts/companion_demo.R) is a single self-contained R script (~15 seconds runtime) containing every code snippet and model fit shown in the main lecture and appendix:
+[`scripts/companion_demo.R`](./scripts/companion_demo.R) is a single self-contained R script containing every code snippet, single-sample model fit, and repeated-sample Monte Carlo simulation study shown in the main lecture and appendix:
 
 1. Supervised nonlinear regression & uncertainty quantification in `stochtree::bart()`
 2. Prior predictive checks via zero-weight `bart()` (`observation_weights = rep(0, n)`)
@@ -20,6 +20,7 @@ Slidev lecture deck, PDF slides, and companion R script for guest lecture in *Ma
 5. 5-fold cross-fitted AIPW with `stochtree::bart()` nuisance models
 6. Posterior summarization via depth-2 CART (`rpart`) and additive splines (`mgcv`)
 7. Appendix extensions: hierarchical random effects (`rfx_group_ids_train`), cell-size precision weights (`observation_weights`), and heteroskedastic variance forests (`variance_forest_params`)
+8. 200-replication Monte Carlo simulation benchmarks (Slides 21, 25, & 27) across `grf`, Cold-Start / Pure XBCF / Warm-Start `bcf()`, and 5-fold AIPW (`cv.glmnet`, `grf`, and `stochtree::bart()`)
 
 ### Prerequisites
 
@@ -35,14 +36,17 @@ install.packages(
   repos = c("https://stochastictree.r-universe.dev", "https://cloud.r-project.org")
 )
 
-# Companion packages used in the walkthrough
-install.packages(c("grf", "rpart", "mgcv"))
+# Companion packages used in the walkthrough & Monte Carlo benchmarks
+install.packages(c("grf", "glmnet", "rpart", "mgcv"))
 ```
 
-Run the companion script:
+Run the full script (single-sample demos + 200-rep parallel Monte Carlo):
 
 ```bash
 Rscript scripts/companion_demo.R
+
+# Or run only the ~15-second single-sample walkthrough & appendix demos:
+RUN_MONTE_CARLO=false Rscript scripts/companion_demo.R
 ```
 
 ---
