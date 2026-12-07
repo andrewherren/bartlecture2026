@@ -1,0 +1,18 @@
+{
+  "name": "bartlecture2026",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --port 3031 --open",
+    "build": "slidev build --base /bartlecture2026/",
+    "preview": "vite preview --outDir dist --base /bartlecture2026/ --port 4173 --open /bartlecture2026/",
+    "export": "slidev export slides.md --output bartlecture2026.pdf"
+  },
+  "dependencies": {
+    "@slidev/cli": "^51.8.2",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.49.0"
+  }
+}

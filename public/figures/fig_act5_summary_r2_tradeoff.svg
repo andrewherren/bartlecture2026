@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='518.40pt' height='244.80pt' viewBox='0 0 518.40 244.80'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MTguNDB8MC4wMHwyNDQuODA='>
+    <rect x='0.00' y='0.00' width='518.40' height='244.80' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MTguNDB8MC4wMHwyNDQuODA=)'>
+<text transform='translate(24.48,110.88) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>Summary R2_gamma</text>
+</g>
+<defs>
+  <clipPath id='cpNjEuOTJ8NTA0LjAwfDM3LjQ0fDE4NC4zMg=='>
+    <rect x='61.92' y='37.44' width='442.08' height='146.88' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNjEuOTJ8NTA0LjAwfDM3LjQ0fDE4NC4zMg==)'>
+<line x1='61.92' y1='178.88' x2='504.00' y2='178.88' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='61.92' y1='146.50' x2='504.00' y2='146.50' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='61.92' y1='114.12' x2='504.00' y2='114.12' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='61.92' y1='81.74' x2='504.00' y2='81.74' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='61.92' y1='49.36' x2='504.00' y2='49.36' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MTguNDB8MC4wMHwyNDQuODA=)'>
+<text x='125.52' y='198.86' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>Depth-1 Tree</text>
+<text x='125.52' y='210.96' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>(2 leaves)</text>
+<text x='230.48' y='198.86' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>Depth-2 Tree</text>
+<text x='230.48' y='210.96' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>(4 leaves)</text>
+<text x='335.44' y='198.86' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>Depth-3 Tree</text>
+<text x='335.44' y='210.96' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>(8 leaves)</text>
+<text x='440.40' y='198.86' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>Additive GAM</text>
+<text x='440.40' y='210.96' text-anchor='middle' style='font-size: 10.08px;fill: #0F2942; font-family: "Avenir Next";'>s(X1)..s(X4)</text>
+<line x1='61.92' y1='178.88' x2='61.92' y2='49.36' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='61.92' y1='178.88' x2='54.72' y2='178.88' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='61.92' y1='146.50' x2='54.72' y2='146.50' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='61.92' y1='114.12' x2='54.72' y2='114.12' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='61.92' y1='81.74' x2='54.72' y2='81.74' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='61.92' y1='49.36' x2='54.72' y2='49.36' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<text x='51.84' y='182.58' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.2</text>
+<text x='51.84' y='150.20' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.4</text>
+<text x='51.84' y='117.82' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.6</text>
+<text x='51.84' y='85.44' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.8</text>
+<text x='51.84' y='53.06' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>1.0</text>
+</g>
+<g clip-path='url(#cpNjEuOTJ8NTA0LjAwfDM3LjQ0fDE4NC4zMg==)'>
+<polyline points='125.52,121.36 230.48,103.19 335.44,92.56 ' style='stroke-width: 1.35; stroke: #94A3B8; stroke-dasharray: 7.20,7.20;' />
+<line x1='125.52' y1='175.10' x2='125.52' y2='89.00' style='stroke-width: 1.65; stroke: #64748B;' />
+<rect x='111.88' y='109.03' width='27.29' height='30.33' style='stroke-width: 1.35; stroke: #64748B; fill: #64748B; fill-opacity: 0.28;' />
+<line x1='111.88' y1='121.36' x2='139.17' y2='121.36' style='stroke-width: 2.10; stroke: #64748B;' />
+<text x='125.52' y='84.66' text-anchor='middle' style='font-size: 9.84px; font-weight: bold;fill: #64748B; font-family: "Avenir Next";'>0.56</text>
+<line x1='230.48' y1='156.67' x2='230.48' y2='75.87' style='stroke-width: 1.65; stroke: #0284C7;' />
+<rect x='216.84' y='91.76' width='27.29' height='27.51' style='stroke-width: 1.35; stroke: #0284C7; fill: #0284C7; fill-opacity: 0.28;' />
+<line x1='216.84' y1='103.19' x2='244.13' y2='103.19' style='stroke-width: 2.10; stroke: #0284C7;' />
+<text x='230.48' y='71.52' text-anchor='middle' style='font-size: 9.84px; font-weight: bold;fill: #0284C7; font-family: "Avenir Next";'>0.67</text>
+<line x1='335.44' y1='145.07' x2='335.44' y2='69.86' style='stroke-width: 1.65; stroke: #0369A1;' />
+<rect x='321.79' y='82.48' width='27.29' height='23.88' style='stroke-width: 1.35; stroke: #0369A1; fill: #0369A1; fill-opacity: 0.28;' />
+<line x1='321.79' y1='92.56' x2='349.08' y2='92.56' style='stroke-width: 2.10; stroke: #0369A1;' />
+<text x='335.44' y='65.51' text-anchor='middle' style='font-size: 9.84px; font-weight: bold;fill: #0369A1; font-family: "Avenir Next";'>0.73</text>
+<line x1='440.40' y1='122.76' x2='440.40' y2='61.64' style='stroke-width: 1.65; stroke: #D97706;' />
+<rect x='426.75' y='71.73' width='27.29' height='17.15' style='stroke-width: 1.35; stroke: #D97706; fill: #D97706; fill-opacity: 0.28;' />
+<line x1='426.75' y1='78.94' x2='454.04' y2='78.94' style='stroke-width: 2.10; stroke: #D97706;' />
+<text x='440.40' y='57.28' text-anchor='middle' style='font-size: 9.84px; font-weight: bold;fill: #D97706; font-family: "Avenir Next";'>0.82</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1MTguNDB8MC4wMHwyNDQuODA=)'>
+<text x='61.92' y='19.44' style='font-size: 11.28px; font-weight: bold;fill: #0F2942; font-family: "Avenir Next";'>Complexity-Interpretability Frontier Across Posterior Summaries</text>
+<text x='61.92' y='32.83' style='font-size: 9.36px;fill: #475569; font-family: "Avenir Next";'>Draw-wise R2_gamma across 1,000 MCMC posterior draws (Woody, Carvalho, &amp; Murray 2020)</text>
+</g>
+</svg>

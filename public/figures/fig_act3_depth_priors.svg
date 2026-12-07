@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='374.40pt' height='252.00pt' viewBox='0 0 374.40 252.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNzQuNDB8MC4wMHwyNTIuMDA='>
+    <rect x='0.00' y='0.00' width='374.40' height='252.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNzQuNDB8MC4wMHwyNTIuMDA=)'>
+<rect x='70.29' y='185.25' width='14.07' height='9.15' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='84.36' y='44.77' width='14.07' height='149.63' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='112.49' y='87.75' width='14.07' height='106.65' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='126.56' y='149.65' width='14.07' height='44.75' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='154.69' y='137.94' width='14.07' height='56.46' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='168.76' y='191.72' width='14.07' height='2.68' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='196.89' y='176.74' width='14.07' height='17.66' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='210.96' y='194.32' width='14.07' height='0.079' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='239.09' y='188.80' width='14.07' height='5.60' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='253.16' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='281.29' y='193.06' width='14.07' height='1.34' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='295.36' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='323.49' y='194.12' width='14.07' height='0.28' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='337.56' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<text x='84.36' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>1</text>
+<text x='126.56' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>2</text>
+<text x='168.76' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>3</text>
+<text x='210.96' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>4</text>
+<text x='253.16' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>5</text>
+<text x='295.36' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>6</text>
+<text x='337.56' y='215.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>7+</text>
+<text x='210.96' y='239.04' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>Number of terminal leaf nodes</text>
+<text transform='translate(23.04,111.60) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Avenir Next";'>Prior Probability</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8MzYyLjg4fDI4LjgwfDE5NC40MA=='>
+    <rect x='59.04' y='28.80' width='303.84' height='165.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8MzYyLjg4fDI4LjgwfDE5NC40MA==)'>
+<line x1='59.04' y1='194.40' x2='362.88' y2='194.40' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='59.04' y1='154.97' x2='362.88' y2='154.97' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='59.04' y1='115.54' x2='362.88' y2='115.54' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='59.04' y1='76.11' x2='362.88' y2='76.11' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+<line x1='59.04' y1='36.69' x2='362.88' y2='36.69' style='stroke-width: 0.60; stroke: #E2E8F0;' />
+</g>
+<g clip-path='url(#cpMC4wMHwzNzQuNDB8MC4wMHwyNTIuMDA=)'>
+<rect x='70.29' y='185.25' width='14.07' height='9.15' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='84.36' y='44.77' width='14.07' height='149.63' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='112.49' y='87.75' width='14.07' height='106.65' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='126.56' y='149.65' width='14.07' height='44.75' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='154.69' y='137.94' width='14.07' height='56.46' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='168.76' y='191.72' width='14.07' height='2.68' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='196.89' y='176.74' width='14.07' height='17.66' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='210.96' y='194.32' width='14.07' height='0.079' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='239.09' y='188.80' width='14.07' height='5.60' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='253.16' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='281.29' y='193.06' width='14.07' height='1.34' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='295.36' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<rect x='323.49' y='194.12' width='14.07' height='0.28' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='337.56' y='194.40' width='14.07' height='0.00' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<line x1='59.04' y1='194.40' x2='59.04' y2='36.69' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='59.04' y1='194.40' x2='51.84' y2='194.40' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='59.04' y1='154.97' x2='51.84' y2='154.97' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='59.04' y1='115.54' x2='51.84' y2='115.54' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='59.04' y1='76.11' x2='51.84' y2='76.11' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<line x1='59.04' y1='36.69' x2='51.84' y2='36.69' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<text x='49.68' y='198.10' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.0</text>
+<text x='49.68' y='158.67' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.2</text>
+<text x='49.68' y='119.24' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.4</text>
+<text x='49.68' y='79.82' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.6</text>
+<text x='49.68' y='40.39' text-anchor='end' style='font-size: 10.32px;fill: #334155; font-family: "Avenir Next";'>0.8</text>
+<polyline points='59.04,28.80 59.04,194.40 362.88,194.40 ' style='stroke-width: 0.75; stroke: #CBD5E1;' />
+<text x='59.04' y='18.00' style='font-size: 11.28px; font-weight: bold;fill: #0F2942; font-family: "Avenir Next";'>Tree Depth Prior Controls Interaction Complexity</text>
+</g>
+<g clip-path='url(#cpNTkuMDR8MzYyLjg4fDI4LjgwfDE5NC40MA==)'>
+<rect x='175.36' y='38.74' width='178.41' height='29.38' style='stroke-width: 0.67; stroke: #E2E8F0; fill: #FFFFFF;' />
+<rect x='182.70' y='46.08' width='5.88' height='4.90' style='stroke-width: 0.75; stroke: none; fill: #0284C7;' />
+<rect x='182.70' y='55.87' width='5.88' height='4.90' style='stroke-width: 0.75; stroke: none; fill: #D97706;' />
+<text x='195.92' y='51.45' style='font-size: 8.16px;fill: #1E293B; font-family: "Avenir Next";'>Default BART: a=.95, b=2 (mean 2.5)</text>
+<text x='195.92' y='61.24' style='font-size: 8.16px;fill: #1E293B; font-family: "Avenir Next";'>Stronger shrinkage: a=.25, b=3 (mean 1.3)</text>
+</g>
+</svg>

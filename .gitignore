@@ -1,0 +1,18 @@
+# Node & Slidev build / cache artifacts
+node_modules/
+.slidev/
+dist/
+_site/
+npm-debug.log*
+
+# R session & scratch files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+
+# macOS & editor files
+.DS_Store
+*.swp
+*~

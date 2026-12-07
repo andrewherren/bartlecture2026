@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "n": 250,
+    "p": 10,
+    "reps": 200,
+    "warmstart_reps": 50,
+    "base_seed": 20261201
+  },
+  "act2_cate": {
+    "grf": {
+      "ate_rmse": 0.109296,
+      "ate_cov95": 0.815,
+      "cate_rmse": 0.299541,
+      "cate_cov95": 0.57476
+    },
+    "bcf": {
+      "ate_rmse": 0.067199,
+      "ate_cov95": 0.945,
+      "cate_rmse": 0.217572,
+      "cate_cov95": 0.91726
+    }
+  },
+  "act3_warmstart": {
+    "bcf_cold": {
+      "runtime_sec": 6.98882,
+      "ate_rmse": 0.06175,
+      "ate_cov95": 0.96,
+      "cate_rmse": 0.221301,
+      "cate_cov95": 0.91352
+    },
+    "bcf_xbart_only": {
+      "runtime_sec": 0.97206,
+      "ate_rmse": 0.275873,
+      "ate_cov95": 0.24,
+      "cate_rmse": 0.378546,
+      "cate_cov95": 0.6136
+    },
+    "bcf_warmstart": {
+      "runtime_sec": 3.10042,
+      "ate_rmse": 0.061955,
+      "ate_cov95": 0.94,
+      "cate_rmse": 0.220515,
+      "cate_cov95": 0.91448
+    }
+  },
+  "act4_aipw": {
+    "aipw_lasso": {
+      "outcome_rmse": 0.543764,
+      "propensity_rmse": 0.099039,
+      "mixed_bias": 0.174212,
+      "ate_rmse": 0.192564,
+      "ate_cov95": 0.53
+    },
+    "aipw_rf": {
+      "outcome_rmse": 0.483234,
+      "propensity_rmse": 0.0902,
+      "mixed_bias": 0.130815,
+      "ate_rmse": 0.148765,
+      "ate_cov95": 0.725
+    },
+    "aipw_bart": {
+      "outcome_rmse": 0.285685,
+      "propensity_rmse": 0.096415,
+      "mixed_bias": 0.03277,
+      "ate_rmse": 0.074107,
+      "ate_cov95": 0.94
+    }
+  }
+}

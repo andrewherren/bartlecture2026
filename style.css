@@ -1,0 +1,202 @@
+:root {
+  --bart-navy: #0F2942;
+  --bart-ink: #1E293B;
+  --bart-muted: #475569;
+  --bart-paper: #FAF9F5;
+  --bart-blue: #0284C7;
+  --bart-amber: #D97706;
+  --slidev-code-font-family: 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+  --slidev-code-padding: 0.52rem 0.72rem;
+  --slidev-code-font-size: 0.72rem;
+  --slidev-code-line-height: 1.3;
+}
+
+.slidev-layout {
+  background-color: var(--bart-paper);
+  color: var(--bart-ink);
+  font-family: 'Avenir Next', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  padding: 1.45rem 2.2rem !important;
+}
+
+.slidev-layout .font-serif {
+  font-family: 'Charter', 'Georgia', serif;
+}
+
+.slidev-layout h1 {
+  color: var(--bart-navy);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  font-size: 1.55rem !important;
+  margin-bottom: 0.38rem !important;
+}
+
+.slidev-layout p {
+  margin-top: 0.12rem !important;
+  margin-bottom: 0.12rem !important;
+  line-height: 1.35 !important;
+}
+
+.slidev-layout .katex-display {
+  margin: 0.25rem 0 !important;
+}
+
+.slidev-layout h2 {
+  color: var(--bart-navy);
+  font-weight: 600;
+  font-size: 1.1rem !important;
+}
+
+.eyebrow {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bart-blue);
+  margin-bottom: 0.2rem;
+}
+
+.card-panel {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04);
+}
+
+.callout-amber {
+  background: #FFFBEB;
+  border-left: 3.5px solid var(--bart-amber);
+  border-radius: 0 8px 8px 0;
+  padding: 0.48rem 0.78rem;
+}
+
+.callout-blue {
+  background: #F0F9FF;
+  border-left: 3.5px solid var(--bart-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 0.48rem 0.78rem;
+}
+
+.metric-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  line-height: 1.24;
+}
+
+.metric-table th,
+.metric-table td {
+  padding: 0.28rem 0.45rem;
+}
+
+.slidev-layout a.appendix-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--bart-blue);
+  padding: 0.18rem 0.58rem;
+  border: 1px solid #BAE6FD;
+  border-radius: 9999px;
+  background: #F0F9FF;
+  text-decoration: none;
+}
+
+.slidev-layout a.appendix-jump-link:hover {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+}
+
+/* Smooth fade/dim transitions for v-click steps */
+.slidev-vclick-target {
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.slidev-vclick-hidden {
+  opacity: 0.14 !important;
+  transform: translateY(2px);
+}
+
+/* Responsive SVG figure sizing within 980x551 viewport */
+.slidev-layout p > img,
+.fig-box img {
+  max-height: 292px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.fig-sm img {
+  max-height: 248px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.fig-col img {
+  max-height: 278px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Prevent Slidev v51 Goto dialog (.autocomplete-list) from spilling onto RHS when closed (-top-20) */
+#slidev-goto-dialog.-top-20 {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#slidev-goto-dialog.-top-20 .autocomplete-list {
+  display: none;
+}
+
+/* Dotted box & dimming for multi-click code step walkthroughs */
+.aipw-code-steps .slidev-code {
+  font-size: 0.69rem !important;
+  line-height: 1.24 !important;
+  padding: 0.45rem 0.7rem !important;
+}
+
+.aipw-code-steps .slidev-code code {
+  display: flex;
+  flex-direction: column;
+}
+
+.aipw-code-steps .slidev-code code .line {
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+  margin-left: -0.4rem;
+  margin-right: -0.4rem;
+  transition: opacity 200ms ease, background-color 200ms ease;
+}
+
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line.slidev-code-dishonored {
+  opacity: 0.25 !important;
+  filter: grayscale(0.55);
+}
+
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line.slidev-code-highlighted {
+  background: rgba(2, 132, 199, 0.08);
+  border-left: 1.8px dashed #0284C7;
+  border-right: 1.8px dashed #0284C7;
+}
+
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line.slidev-code-highlighted:first-child,
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line:not(.slidev-code-highlighted) + .line.slidev-code-highlighted {
+  border-top: 1.8px dashed #0284C7;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  padding-top: 2px;
+}
+
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line.slidev-code-highlighted:last-child,
+.aipw-code-steps .slidev-code code:has(.slidev-code-dishonored) .line.slidev-code-highlighted:has(+ .line:not(.slidev-code-highlighted)) {
+  border-bottom: 1.8px dashed #0284C7;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  padding-bottom: 2px;
+}
