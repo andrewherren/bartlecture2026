@@ -30,11 +30,8 @@ Install `stochtree` (`>= 0.4.6`) and companion CRAN packages:
 # Latest development version from GitHub (r-dev branch)
 remotes::install_github("StochasticTree/stochtree", ref = "r-dev")
 
-# Or precompiled macOS / Windows binaries via R-universe (no C++ / gfortran toolchain needed)
-install.packages(
-  "stochtree",
-  repos = c("https://stochastictree.r-universe.dev", "https://cloud.r-project.org")
-)
+# Or from CRAN (pulls pre-built binaries for Windows and macOS; 0.4.6 release coming soon)
+install.packages("stochtree")
 
 # Companion packages used in the walkthrough & Monte Carlo benchmarks
 install.packages(c("grf", "glmnet", "rpart", "mgcv"))

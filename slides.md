@@ -1144,6 +1144,7 @@ Project posterior draws $\tau^{(s)}(X_i)$ onto interpretable CART subgroup trees
 <Link to="multilevel-appendix" class="appendix-jump-link">Appendix: Hierarchical Random Effects →</Link>
 <Link to="weights-appendix" class="appendix-jump-link">Appendix: Observation &amp; Survey Weights →</Link>
 <Link to="heteroskedastic-appendix" class="appendix-jump-link">Appendix: Heteroskedastic Variance Forests →</Link>
+<Link to="leaf-regression-appendix" class="appendix-jump-link">Appendix: Multivariate Leaf Regression →</Link>
 </div>
 </div>
 
@@ -1187,23 +1188,50 @@ pip install stochtree
 
 ---
 
-<!-- Slide 37 (References) -->
-<div class="eyebrow">Bibliography</div>
+<!-- Slide 37 (References 1/2) -->
+<div class="eyebrow">Bibliography (A–H)</div>
 
-# References
+# References (1 / 2)
 
-<div class="card-panel p-4 mt-1.5 space-y-1.5 text-[0.71rem] text-slate-700 leading-snug">
+<div class="card-panel px-4 py-3 mt-1 space-y-1 text-[0.65rem] text-slate-700 leading-snug">
 
-- **Chipman, H. A., George, E. I., & McCulloch, R. E. (1998).** Bayesian CART model search. *Journal of the American Statistical Association*, 93(443), 935–948.
-- **Chipman, H. A., George, E. I., & McCulloch, R. E. (2010).** BART: Bayesian additive regression trees. *Annals of Applied Statistics*, 4(1), 266–298.
-- **Hill, J. L. (2011).** Bayesian nonparametric modeling for causal inference. *Journal of Computational and Graphical Statistics*, 20(1), 217–240.
-- **Hahn, P. R., & Carvalho, C. M. (2015).** Decoupling shrinkage and selection in Bayesian linear models: A posterior summary perspective. *Journal of the American Statistical Association*, 110(509), 435–448.
+- **Alcantara, R., Hahn, P. R., Carvalho, C., & Lopes, H. (2025).** Learning conditional average treatment effects in regression discontinuity designs using Bayesian additive regression trees. *arXiv:2503.00326*.
 - **Athey, S., Tibshirani, J., & Wager, S. (2019).** Generalized random forests. *Annals of Statistics*, 47(2), 1148–1178.
+- **Chipman, H. A., George, E. I., & McCulloch, R. E. (1998).** Bayesian CART model search. *Journal of the American Statistical Association*, 93(443), 935–948.
+- **Chipman, H. A., George, E. I., & McCulloch, R. E. (2002).** Bayesian treed models. *Machine Learning*, 48, 299–320.
+- **Chipman, H. A., George, E. I., & McCulloch, R. E. (2010).** BART: Bayesian additive regression trees. *Annals of Applied Statistics*, 4(1), 266–298.
+- **Deshpande, S. K., Bai, R., Balocchi, C., Starling, J. E., & Weiss, J. (2020).** VCBART: Bayesian trees for varying coefficients. *arXiv:2003.06416* (*Bayesian Analysis*, 2024).
+- **Deshpande, S. K. (2024).** `flexBART`: Flexible Bayesian regression trees with categorical predictors. *Journal of Computational and Graphical Statistics*, 1–10.
+- **Dorie, V. (2024).** `dbarts`: Discrete Bayesian additive regression trees sampler. *R package version 0.9-28, CRAN*.
+- **Gelman, A., van Dyk, D. A., Huang, Z., & Boscardin, J. W. (2008).** Using redundant parameterizations to fit hierarchical models. *Journal of Computational and Graphical Statistics*, 17(1), 95–122.
+- **Hahn, P. R., & Carvalho, C. M. (2015).** Decoupling shrinkage and selection in Bayesian linear models: A posterior summary perspective. *Journal of the American Statistical Association*, 110(509), 435–448.
 - **Hahn, P. R., Murray, J. S., & Carvalho, C. M. (2020).** Bayesian regression tree models for causal inference: Regularization, confounding, and heterogeneous effects. *Bayesian Analysis*, 15(3), 965–1056.
-- **Woody, S., Carvalho, C. M., & Murray, J. S. (2020).** Model interpretation through lower-dimensional posterior summarization. *arXiv:1905.07103*.
-- **Murray, J. S. (2021).** Log-linear Bayesian additive regression trees for multinomial logistic and count regression models. *Journal of the American Statistical Association*, 116(534), 756–769.
-- **He, J., & Hahn, P. R. (2023) / Krantsevich, N., He, J., & Hahn, P. R. (2023).** Stochastic tree ensembles (XBART & XBCF). *JASA*, 118(541), 551–570 & *AISTATS*, 6120–6131.
+- **He, J., & Hahn, P. R. (2023).** Stochastic tree ensembles for regularized nonlinear regression. *Journal of the American Statistical Association*, 118(541), 551–570.
+
+</div>
+
+---
+
+<!-- Slide 38 (References 2/2) -->
+<div class="eyebrow">Bibliography (H–Y)</div>
+
+# References (2 / 2)
+
+<div class="card-panel px-4 py-3 mt-1 space-y-1 text-[0.65rem] text-slate-700 leading-snug">
+
 - **Herren, A., Hahn, P. R., Murray, J., & Carvalho, C. (2026).** StochTree: BART-based modeling in R and Python. *arXiv:2512.12051*.
+- **Hill, J. L. (2011).** Bayesian nonparametric modeling for causal inference. *Journal of Computational and Graphical Statistics*, 20(1), 217–240.
+- **Kapelner, A., & Bleich, J. (2016).** `bartMachine`: Machine learning with Bayesian additive regression trees. *Journal of Statistical Software*, 70(4), 1–40.
+- **Krantsevich, N., He, J., & Hahn, P. R. (2023).** Stochastic tree ensembles for estimating heterogeneous effects. *Proceedings of AISTATS*, PMLR, 6120–6131.
+- **Linero, A. R. (2018 / 2022).** Bayesian regression trees for high-dimensional prediction and variable selection (`SoftBart`). *JASA*, 113(522), 626–636 & *arXiv:2210.16375*.
+- **Murray, J. S. (2021).** Log-linear Bayesian additive regression trees for multinomial logistic and count regression models. *Journal of the American Statistical Association*, 116(534), 756–769.
+- **Petrillo, G. (2024).** Very fast Bayesian additive regression trees on GPU (`bartz`). *arXiv:2410.23244*.
+- **Quiroga, M., Garay, P. G., Alonso, J. M., Loyola, J. M., & Martin, O. A. (2022).** Bayesian additive regression trees for probabilistic programming (`pymc-bart`). *arXiv:2206.03619*.
+- **Sparapani, R., Spanbauer, C., & McCulloch, R. (2021).** Nonparametric machine learning and efficient computation with Bayesian additive regression trees: The `BART` R package. *Journal of Statistical Software*, 97(1), 1–66.
+- **Starling, J. E., Murray, J. S., Carvalho, C. M., Bukowski, R. K., & Scott, J. G. (2020).** BART with targeted smoothing: An analysis of patient-specific stillbirth risk. *Annals of Applied Statistics*, 14(1), 28–50.
+- **Woody, S., Carvalho, C. M., Hahn, P. R., & Murray, J. S. (2020).** Estimating heterogeneous effects of continuous exposures using Bayesian tree ensembles: Revisiting the impact of abortion rates on crime. *arXiv:2007.09845*.
+- **Woody, S., Carvalho, C. M., & Murray, J. S. (2020).** Model interpretation through lower-dimensional posterior summarization. *arXiv:1905.07103*.
+- **Yeager, D. S., Bryan, C. J., Gross, J. J., Murray, J. S., et al. (2022).** A synergistic mindsets intervention protects adolescents from stress. *Nature*, 607(7919), 512–520.
 
 </div>
 
@@ -1225,6 +1253,7 @@ routeAlias: appendix
 <Link to="multilevel-appendix" class="appendix-jump-link">A3–A4 · Hierarchical Random Effects →</Link>
 <Link to="weights-appendix" class="appendix-jump-link">A5 · Observation &amp; Survey Weights →</Link>
 <Link to="heteroskedastic-appendix" class="appendix-jump-link">A6 · Heteroskedastic Variance Forests →</Link>
+<Link to="leaf-regression-appendix" class="appendix-jump-link">A7 · Multivariate Leaf Regression →</Link>
 </div>
 </div>
 
@@ -1430,5 +1459,49 @@ $$Y_i \sim \mathcal{N}\!\big(f(X_i),\; \sigma^2(X_i)\big), \quad \sigma^2(X_i) =
 Conjugate Gamma priors on $\exp(h_{k\ell})$ (Murray 2021) allow exact collapsed MH updates for $\sigma^2(X_i)$ in both `bart()` and `bcf()`!
 
 </div>
+</div>
+</div>
+
+---
+routeAlias: leaf-regression-appendix
+---
+
+<!-- Slide 46 (Appendix A7: Multivariate Leaf Regression Models — Arbitrary Basis Psi_i, No Code) -->
+<div class="eyebrow">Appendix A7 · Treed Linear &amp; Varying-Coefficient Priors · Chipman et al. (2002); Herren et al. (2026)</div>
+
+# Multivariate Leafwise-Regression Models
+
+<div class="card-panel px-4 py-2.5 mt-1 space-y-1 text-[0.74rem] text-slate-700">
+
+Replace scalar leaf constants $\mu_{j\ell} \in \mathbb{R}$ with **$k$-dimensional leaf coefficient vectors** $\beta_{j\ell} \in \mathbb{R}^k$ multiplying an arbitrary user-specified basis $\Psi_i \in \mathbb{R}^k$:
+
+$$g_j(X_i, \Psi_i) = \sum_{\ell=1}^{L_j} \beta_{j\ell}^\top \Psi_i\,\mathbb{I}\!\big(X_i \in \mathcal{A}_{j\ell}\big), \qquad f(X_i, \Psi_i) = \sum_{j=1}^{m} g_j(X_i, \Psi_i), \qquad \beta_{j\ell} \stackrel{\text{iid}}{\sim} \mathcal{N}_k(\mathbf{0}, \Sigma_0)$$
+
+Trees split on $X_i$ to define partitions $\mathcal{A}_{j\ell}$, while $\Psi_i$ can be **any prespecified basis vector** (built from $X_i$, treatment or running variables, time/spatial bases, or external regressors)—preserving exact **Normal–Normal collapsed marginal likelihoods** and **multivariate Gibbs leaf updates**.
+
+</div>
+
+<div class="grid grid-cols-3 gap-3.5 mt-2.5 text-[0.73rem] text-slate-700">
+<div class="card-panel p-3.5 space-y-1.5 border-t-4 border-t-slate-700">
+<div class="text-xs font-bold uppercase tracking-wider text-slate-600">Unifying BART &amp; Generalized BCF</div>
+
+- **Constant-leaf BART:** Recovered when $\Psi_i = 1$ ($k = 1$).
+- **BCF &amp; beyond:** Setting $\Psi_i = Z_i$ underlies `stochtree`'s binary &amp; continuous-exposure **BCF** forest (Woody, Carvalho, Hahn, &amp; Murray 2020), while vector $\Psi_i \in \mathbb{R}^K$ handles **multi-arm treatments** (Yeager et al. 2022).
+
+</div>
+<div class="card-panel p-3.5 space-y-1.5 border-t-4 border-t-sky-600 bg-sky-50/30">
+<div class="text-xs font-bold uppercase tracking-wider text-sky-700">Heterogeneous RDDs</div>
+
+- **Alcantara et al. (2025)** estimate covariate-moderated regression discontinuity effects around cutoff $R_i = 0$ ($Z_i = \mathbb{I}(R_i > 0)$) via the 4D leaf basis:
+  $$\Psi_i = \big[1,\; Z_i R_i,\; (1 - Z_i)R_i,\; Z_i\big]^\top$$
+- Fits local linear running-variable slopes on each side of the cutoff plus a moderated jump at $R_i = 0$ inside every leaf.
+
+</div>
+<div class="card-panel p-3.5 space-y-1.5 border-t-4 border-t-amber-600">
+<div class="text-xs font-bold uppercase tracking-wider text-amber-700">Varying-Coefficient &amp; Custom Priors</div>
+
+- **VC-BART &amp; targeted smoothing:** Sums over trees induce smooth covariate-varying slopes $f(X_i, \Psi_i) = \sum_{h=1}^k \tilde{\beta}_h(X_i)\Psi_{i,h}$ (Deshpande et al. 2020; Starling et al. 2020).
+- **Custom samplers:** Distinct forests can carry distinct bases $\Psi_i$—or update $\Psi_i$ dynamically within MCMC sweeps.
+
 </div>
 </div>
